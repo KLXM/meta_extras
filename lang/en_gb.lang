@@ -1,0 +1,4 @@
+klxm_meta_alt = Alternative text
+klxm_meta_alt_note = Describes the image for people who cannot see it. Per language.
+klxm_meta_decorative = Decorative (no alternative text)
+klxm_meta_decorative_note = Pure decoration without information – screen readers skip the image (alt="").

@@ -1,0 +1,42 @@
+# klxm_meta – shared meta fields for REDAXO 6
+
+One place for the meta fields the KLXM addons share, so that no two addons define the same column. Starts with
+accessibility of images; open for more fields.
+
+## Media: alternative text and “decorative”
+
+| Field | Column | Where |
+|---|---|---|
+| Alternative text (per language) | `meta_alt` in `rex_media_translation` | images only |
+| Decorative | `meta_decorative` in `rex_media` | images only |
+
+The fields appear in the media pool (REDAXO 6 meta schemas, created by `php bin/console migrate`). Other file types
+(videos, PDFs …) don't show them.
+
+## One rule for all addons
+
+```php
+use Klxm\Meta\Alt;
+
+Alt::attribute('photo.jpg');            // value for alt="…" – always a string
+Alt::attribute('photo.jpg', 'Own text'); // explicit text wins ('' = decorative)
+Alt::of('photo.jpg');                    // '' decorative, null not maintained, otherwise the text
+Alt::isDecorative('photo.jpg');
+```
+
+1. An explicit text (overridden in an editor or block) wins.
+2. Decorative images get `alt=""`.
+3. Otherwise the alternative text in the language (default: current language).
+4. Without alternative text the title of the medium (`titleFallback: false` turns that off).
+
+Used by [fluid](https://github.com/KLXM/fluid), [tiptap](https://github.com/KLXM/tiptap) and
+[image_editor](https://github.com/KLXM/image_editor).
+
+## Note for projects
+
+Meta fields in REDAXO 6 are `MetaSchema` classes; each column may belong to one schema only. A project that defines
+`meta_alt` itself gets a collision message from `migrate` – use this addon's field instead.
+
+## License
+
+MIT, KLXM Crossmedia GmbH
