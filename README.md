@@ -3,6 +3,8 @@
 One place for meta fields that several addons share, so that no two addons define the same column. Starts with
 accessibility of images; more functions will follow.
 
+> **Compatible with [fluid](https://github.com/KLXM/fluid)**, editing right on the website for REDAXO 6. meta_extras works without fluid too. With [fluid plus](https://github.com/KLXM/fluid_plus) it is built in: the alternative texts are used for every image of the elements.
+
 Formerly `klxm/klxm_meta`. The package replaces it (`replace` in `composer.json`); the columns and their data stay the
 same.
 
