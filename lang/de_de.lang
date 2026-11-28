@@ -1,4 +1,4 @@
-klxm_meta_alt = Alternativtext
-klxm_meta_alt_note = Beschreibt das Bild für Menschen, die es nicht sehen. Je Sprache.
-klxm_meta_decorative = Dekorativ (kein Alternativtext)
-klxm_meta_decorative_note = Reiner Schmuck ohne Information – Screenreader überspringen das Bild (alt="").
+meta_extras_alt = Alternativtext
+meta_extras_alt_note = Beschreibt das Bild für Menschen, die es nicht sehen. Je Sprache.
+meta_extras_decorative = Dekorativ (kein Alternativtext)
+meta_extras_decorative_note = Reiner Schmuck ohne Information – Screenreader überspringen das Bild (alt="").

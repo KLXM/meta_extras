@@ -1,7 +1,7 @@
 {
-    "name": "klxm/klxm_meta",
-    "description": "Shared meta fields for REDAXO 6: alternative text per language and “decorative” for media – one place for all KLXM addons (fluid, tiptap, image_editor …)",
-    "homepage": "https://github.com/KLXM/klxm_meta",
+    "name": "klxm/meta_extras",
+    "description": "Extras for the MetaInfo of REDAXO 6: alternative text per language and “decorative” for media, shared by addons such as tiptap, image_editor and fluid",
+    "homepage": "https://github.com/KLXM/meta_extras",
     "type": "redaxo-addon",
     "license": "MIT",
     "keywords": [
@@ -25,12 +25,15 @@
         }
     ],
     "support": {
-        "issues": "https://github.com/KLXM/klxm_meta/issues",
-        "source": "https://github.com/KLXM/klxm_meta"
+        "issues": "https://github.com/KLXM/meta_extras/issues",
+        "source": "https://github.com/KLXM/meta_extras"
     },
     "require": {
         "php": "^8.5",
         "redaxo/core": "^6.0@dev"
+    },
+    "replace": {
+        "klxm/klxm_meta": "self.version"
     },
     "require-dev": {
         "phpunit/phpunit": "^12.5 || ^13.1"

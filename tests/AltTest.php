@@ -28,7 +28,7 @@ final class AltTest extends TestCase
         if (!KLXM_META_INTEGRATION) {
             return;
         }
-        $source = Path::addonCache('klxm_meta', 'klxm-meta-test.gif');
+        $source = Path::addonCache('meta_extras', 'meta-extras-test.gif');
         // 1×1-GIF
         File::put($source, (string) base64_decode('R0lGODlhAQABAIAAAP///wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw==', true));
         self::$file = MediaHandler::add(['title' => 'Testbild', 'category_id' => null, 'file' => new SymfonyFile($source)], [], subindexing: false)->fileName;

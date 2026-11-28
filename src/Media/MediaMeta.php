@@ -28,11 +28,11 @@ use function strtolower;
 #[AsMetaSchema(MetaEntity::Media)]
 final class MediaMeta extends MetaSchema
 {
-    #[Text(new Translatable('klxm_meta_alt'), new Translatable('klxm_meta_alt_note'))]
+    #[Text(new Translatable('meta_extras_alt'), new Translatable('meta_extras_alt_note'))]
     #[Translated]
     public string $alt = '';
 
-    #[Checkbox(new Translatable('klxm_meta_decorative'), new Translatable('klxm_meta_decorative_note'))]
+    #[Checkbox(new Translatable('meta_extras_decorative'), new Translatable('meta_extras_decorative_note'))]
     public bool $decorative = false;
 
     /** Bildformate, die einen Alternativtext brauchen */

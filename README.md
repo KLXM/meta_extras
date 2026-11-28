@@ -1,7 +1,10 @@
-# klxm_meta – shared meta fields for REDAXO 6
+# meta_extras – extras for the MetaInfo of REDAXO 6
 
-One place for the meta fields the KLXM addons share, so that no two addons define the same column. Starts with
-accessibility of images; open for more fields.
+One place for meta fields that several addons share, so that no two addons define the same column. Starts with
+accessibility of images; more functions will follow.
+
+Formerly `klxm/klxm_meta`. The package replaces it (`replace` in `composer.json`); the columns and their data stay the
+same.
 
 ## Media: alternative text and “decorative”
 

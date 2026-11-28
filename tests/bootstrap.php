@@ -4,7 +4,7 @@
  * Die Tests brauchen eine gestartete REDAXO-Installation (Medienpool, Metafelder) – Pfad zu deren
  * Bootstrap in REDAXO_BOOTSTRAP, im Entwicklungs-Repository des Cores zum Beispiel:
  *
- *     REDAXO_BOOTSTRAP=/pfad/zu/redaxo/.tools/bootstrap.php vendor/bin/phpunit -c /pfad/zu/klxm_meta/phpunit.dist.xml
+ *     REDAXO_BOOTSTRAP=/pfad/zu/redaxo/.tools/bootstrap.php vendor/bin/phpunit -c /pfad/zu/meta_extras/phpunit.dist.xml
  *
  * Ohne REDAXO_BOOTSTRAP werden sie übersprungen.
  */
