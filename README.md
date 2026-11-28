@@ -8,6 +8,10 @@ accessibility of images; more functions will follow.
 Formerly `klxm/klxm_meta`. The package replaces it (`replace` in `composer.json`); the columns and their data stay the
 same.
 
+## Screenshot
+
+![Media detail page: alternative text and the checkbox “decorative” below title and category](docs/screenshots/mediapool.png)
+
 ## Media: alternative text and “decorative”
 
 | Field | Column | Where |
