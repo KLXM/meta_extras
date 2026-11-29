@@ -21,7 +21,7 @@ läuft ohne fluid.
   (andere AddOns und Projekte lesen sie). Schema nur additiv.
 - Texte nur über `lang/de_de.lang` und `lang/en_gb.lang` (beide pflegen); Felder in der Sprache der Redaktion,
   Konsole englisch.
-- Code-Kommentare sind hier bisher deutsch; Commit-Texte, `CHANGELOG.md` und `README.md` englisch – so beibehalten.
+- Code-Kommentare und Commit-Texte englisch; `CHANGELOG.md` und `README.md` ebenfalls englisch – so beibehalten.
 - Backend nur mit Komponenten und Styles des Cores; alle KLXM-AddOns einheitlich aufgebaut.
 - Testdateien des Cores (`tests/`, `.tools/fixtures`) nie ändern.
 - Paketnamen nicht weiter umbenennen (Umbenennung von `klxm_meta` ist erledigt, `replace` bleibt); veröffentlichte

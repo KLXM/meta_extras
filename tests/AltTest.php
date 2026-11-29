@@ -14,7 +14,7 @@ use Redaxo\Core\MediaPool\MediaPoolCache;
 use Symfony\Component\HttpFoundation\File\File as SymfonyFile;
 
 /**
- * Regeln für den Alternativtext: dekorativ, gepflegt, Ersatz durch den Titel, ausdrücklicher Text.
+ * Rules for the alt text: decorative, maintained, fallback to the title, explicit text.
  *
  * @internal
  */
@@ -29,7 +29,7 @@ final class AltTest extends TestCase
             return;
         }
         $source = Path::addonCache('meta_extras', 'meta-extras-test.gif');
-        // 1×1-GIF
+        // 1×1 GIF
         File::put($source, (string) base64_decode('R0lGODlhAQABAIAAAP///wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw==', true));
         self::$file = MediaHandler::add(['title' => 'Testbild', 'category_id' => null, 'file' => new SymfonyFile($source)], [], subindexing: false)->fileName;
     }

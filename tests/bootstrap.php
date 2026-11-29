@@ -1,12 +1,12 @@
 <?php
 
 /*
- * Die Tests brauchen eine gestartete REDAXO-Installation (Medienpool, Metafelder) – Pfad zu deren
- * Bootstrap in REDAXO_BOOTSTRAP, im Entwicklungs-Repository des Cores zum Beispiel:
+ * The tests need a booted REDAXO installation (media pool, meta fields) – path to its
+ * bootstrap in REDAXO_BOOTSTRAP, e.g. in the core's development repository:
  *
- *     REDAXO_BOOTSTRAP=/pfad/zu/redaxo/.tools/bootstrap.php vendor/bin/phpunit -c /pfad/zu/meta_extras/phpunit.dist.xml
+ *     REDAXO_BOOTSTRAP=/path/to/redaxo/.tools/bootstrap.php vendor/bin/phpunit -c /path/to/meta_extras/phpunit.dist.xml
  *
- * Ohne REDAXO_BOOTSTRAP werden sie übersprungen.
+ * Without REDAXO_BOOTSTRAP they are skipped.
  */
 
 $bootstrap = getenv('REDAXO_BOOTSTRAP');

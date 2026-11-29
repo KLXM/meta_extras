@@ -5,9 +5,9 @@ namespace Klxm\Meta;
 use Redaxo\Core\Addon\Addon;
 
 /**
- * meta_extras: Extras zur MetaInfo des Cores, gemeinsam für mehrere AddOns. Die Felder sind {@see \Redaxo\Core\MetaInfo\MetaSchema}-Klassen in src/ –
- * der Core findet sie selbst, legt die Spalten bei `console migrate` an und zeigt sie in den Formularen.
+ * meta_extras: extras for the core's MetaInfo, shared by several add-ons. The fields are {@see \Redaxo\Core\MetaInfo\MetaSchema} classes in src/ –
+ * the core finds them itself, creates the columns on `console migrate` and shows them in the forms.
  *
- * Medien: {@see Media\MediaMeta} (Alternativtext je Sprache, dekorativ), Auswertung über {@see Alt}.
+ * Media: {@see Media\MediaMeta} (alt text per language, decorative), evaluation via {@see Alt}.
  */
 final class MetaAddon extends Addon {}

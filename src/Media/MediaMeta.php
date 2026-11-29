@@ -20,10 +20,10 @@ use function str_starts_with;
 use function strtolower;
 
 /**
- * Barrierefreiheit von Medien: Alternativtext je Sprache (Spalte `meta_alt` in rex_media_translation) und
- * „dekorativ“ (Spalte `meta_decorative` in rex_media) – ein dekoratives Bild bekommt überall `alt=""`.
+ * Accessibility of media: alt text per language (column `meta_alt` in rex_media_translation) and
+ * "decorative" (column `meta_decorative` in rex_media) – a decorative image gets `alt=""` everywhere.
  *
- * Lesen am besten über {@see \Klxm\Meta\Alt}, das die Regeln (dekorativ, Ersatz) an einer Stelle hält.
+ * Best read via {@see \Klxm\Meta\Alt}, which keeps the rules (decorative, fallback) in one place.
  */
 #[AsMetaSchema(MetaEntity::Media)]
 final class MediaMeta extends MetaSchema
@@ -35,10 +35,10 @@ final class MediaMeta extends MetaSchema
     #[Checkbox(new Translatable('meta_extras_decorative'), new Translatable('meta_extras_decorative_note'))]
     public bool $decorative = false;
 
-    /** Bildformate, die einen Alternativtext brauchen */
+    /** Image formats that need an alt text */
     public const array IMAGE_EXTENSIONS = ['jpg', 'jpeg', 'png', 'gif', 'webp', 'avif', 'svg', 'bmp', 'tif', 'tiff', 'heic'];
 
-    /** Alternativtext und „dekorativ“ nur bei Bildern; beim Hochladen ist der Typ noch offen, dann sichtbar */
+    /** Alt text and "decorative" only for images; on upload the type is still unknown, then visible */
     #[Override]
     public static function isFieldAllowed(string $property, MetaContext $context): bool
     {
@@ -55,7 +55,7 @@ final class MediaMeta extends MetaSchema
         if ($media instanceof Media) {
             return str_starts_with((string) $media->type, 'image/') || in_array(strtolower($media->getExtension()), self::IMAGE_EXTENSIONS, true);
         }
-        // Datenbankzeile beim Bearbeiten
+        // database row when editing
         $type = method_exists($media, 'getValue') ? (string) $media->getValue('filetype') : '';
 
         return str_starts_with($type, 'image/');

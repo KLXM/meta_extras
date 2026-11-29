@@ -9,21 +9,21 @@ use Throwable;
 use function trim;
 
 /**
- * Alternativtext von Bildern aus dem Medienpool – eine Regel für alle AddOns:
+ * Alt text of images from the media pool – one rule for all add-ons:
  *
- *  1. ein ausdrücklich angegebener Text (z. B. im Editor oder Block überschrieben) gilt,
- *  2. als dekorativ markierte Medien bekommen `alt=""`,
- *  3. sonst der Alternativtext in der Sprache (Standard: aktuelle Sprache),
- *  4. ohne Alternativtext auf Wunsch der Titel des Mediums, sonst leer.
+ *  1. an explicitly given text (e.g. overridden in the editor or block) wins,
+ *  2. media marked as decorative get `alt=""`,
+ *  3. otherwise the alt text in the language (default: current language),
+ *  4. without alt text optionally the title of the medium, otherwise empty.
  *
- *     <img src="…" alt="<?= escape(Alt::attribute('bild.jpg')) ?>">
+ *     <img src="…" alt="<?= escape(Alt::attribute('image.jpg')) ?>">
  */
 final class Alt
 {
     /**
-     * Alternativtext des Mediums: '' bei dekorativ, null wenn keiner gepflegt ist (Aufrufer entscheidet).
+     * Alt text of the medium: '' if decorative, null if none is maintained (caller decides).
      *
-     * @param int|null $languageId Sprache (Standard: aktuelle)
+     * @param int|null $languageId language (default: current)
      */
     public static function of(Media|string|null $media, ?int $languageId = null): ?string
     {
@@ -37,7 +37,7 @@ final class Alt
         try {
             $meta = MediaMeta::of($media);
         } catch (Throwable) {
-            // Spalten noch nicht angelegt (vor `console migrate`)
+            // columns not created yet (before `console migrate`)
             return null;
         }
         if ($meta->decorative) {
@@ -48,7 +48,7 @@ final class Alt
         return '' === $alt ? null : $alt;
     }
 
-    /** Ist das Medium als dekorativ markiert (alt="")? */
+    /** Is the medium marked as decorative (alt="")? */
     public static function isDecorative(Media|string|null $media): bool
     {
         $media = self::media($media, null);
@@ -60,10 +60,10 @@ final class Alt
     }
 
     /**
-     * Wert für das alt-Attribut – immer ein String.
+     * Value for the alt attribute – always a string.
      *
-     * @param string|null $override ausdrücklicher Text (null = aus dem Medienpool; '' = dekorativ)
-     * @param bool $titleFallback ohne Alternativtext den Titel des Mediums nehmen
+     * @param string|null $override explicit text (null = from the media pool; '' = decorative)
+     * @param bool $titleFallback use the title of the medium if there is no alt text
      */
     public static function attribute(Media|string|null $media, ?string $override = null, bool $titleFallback = true, ?int $languageId = null): string
     {
